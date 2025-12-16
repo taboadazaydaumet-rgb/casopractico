@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Laboratorio de Archivos en Python</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body class="bg-light">
+    <div class="container my-5">
+      <h1 class="text-center mb-4">🧪 Laboratorio de Archivos en Python</h1>
+
+      <p class="lead text-center">
+        Simula la lectura, escritura y manejo de errores en archivos
+        <code>.txt</code> usando Python.
+      </p>
+
+      <hr />
+
+      <!-- OPEN Y MODOS -->
+      <h3>1️⃣ Función <code>open()</code> y modos</h3>
+      <p>
+        La función <code>open()</code> permite abrir un archivo indicando el
+        modo de uso:
+      </p>
+
+      <ul>
+        <li><code>"r"</code> → lectura</li>
+        <li><code>"w"</code> → escritura (sobrescribe)</li>
+        <li><code>"a"</code> → añadir contenido</li>
+      </ul>
+
+      <pre class="bg-dark text-white p-3 rounded">
+archivo = open("datos.txt", "r")
+  </pre
+      >
+      <h3>📂 Subir archivo .txt</h3>
+
+      <input
+        type="file"
+        id="fileInput"
+        class="form-control mb-3"
+        accept=".txt"
+      />
+
+      <button class="btn btn-primary mb-3" onclick="leerArchivo()">
+        📖 Leer archivo
+      </button>
+
+      <div id="archivoContenido" class="alert alert-secondary d-none"></div>
+
+      <hr />
+
+      <h3>2️⃣ Escritura y lectura de archivos</h3>
+
+      <p><strong>Escribir en un archivo:</strong></p>
+      <pre class="bg-dark text-white p-3 rounded">
+archivo = open("datos.txt", "w")
+archivo.write("Hola mundo")
+archivo.close()
+  </pre
+      >
+
+      <p><strong>Leer un archivo:</strong></p>
+      <pre class="bg-dark text-white p-3 rounded">
+archivo = open("datos.txt", "r")
+contenido = archivo.read()
+print(contenido)
+archivo.close()
+  </pre
+      >
+      <!-- ESCRITURA -->
+      <h3>✍ Simular escritura</h3>
+
+      <textarea
+        id="textoNuevo"
+        class="form-control mb-2"
+        rows="3"
+        placeholder="Escribe aquí el texto que se guardaría en el archivo..."
+      ></textarea>
+
+      <button class="btn btn-success mb-3" onclick="escribirArchivo()">
+        💾 Simular write()
+      </button>
+
+      <div id="resultadoEscritura" class="alert alert-success d-none"></div>
+
+      <hr />
+
+      <h3>3️⃣ Errores comunes</h3>
+
+      <p>Intentar leer un archivo que no existe produce un error:</p>
+
+      <pre class="bg-dark text-white p-3 rounded">
+archivo = open("inexistente.txt", "r")
+  </pre
+      >
+      <!-- ERROR -->
+      <h3>⚠ Simulación de error</h3>
+
+      <button class="btn btn-danger mb-3" onclick="simularError()">
+        Abrir archivo inexistente
+      </button>
+
+      <div id="errorSalida" class="alert alert-danger d-none"></div>
+
+      <hr />
+
+      <!-- TRY EXCEPT -->
+      <h3>4️⃣ Bloques <code>try-except</code></h3>
+
+      <p>
+        Para evitar que el programa se detenga, usamos <code>try-except</code>.
+      </p>
+
+      <pre class="bg-dark text-white p-3 rounded">
+try:
+    archivo = open("inexistente.txt", "r")
+except FileNotFoundError:
+    print("El archivo no existe")
+  </pre
+      >
+      <h3>🛡 Manejo con try-except</h3>
+
+      <pre class="bg-dark text-white p-3 rounded">
+try:
+    archivo = open("archivo.txt", "r")
+    print(archivo.read())
+except FileNotFoundError:
+    print("El archivo no existe")
+  </pre
+      >
+
+      <button class="btn btn-warning" onclick="simularTry()">
+        Simular try-except
+      </button>
+
+      <div id="salidaTry" class="alert alert-warning d-none mt-3"></div>
+    </div>
+
+    <script>
+      let contenidoArchivo = "";
+
+      function leerArchivo() {
+        const input = document.getElementById("fileInput");
+        const salida = document.getElementById("archivoContenido");
+
+        if (!input.files.length) {
+          salida.classList.remove("d-none");
+          salida.innerText =
+            "FileNotFoundError: No se ha seleccionado ningún archivo.";
+          salida.classList.replace("alert-secondary", "alert-danger");
+          return;
+        }
+
+        const file = input.files[0];
+        const reader = new FileReader();
+
+        reader.onload = function (e) {
+          contenidoArchivo = e.target.result;
+          salida.classList.remove("d-none");
+          salida.classList.replace("alert-danger", "alert-secondary");
+          salida.innerText = contenidoArchivo;
+        };
+
+        reader.readAsText(file);
+      }
+
+      function escribirArchivo() {
+        const texto = document.getElementById("textoNuevo").value;
+        const salida = document.getElementById("resultadoEscritura");
+
+        contenidoArchivo = texto;
+        salida.classList.remove("d-none");
+        salida.innerText =
+          "Texto escrito correctamente (simulación).\n\n" + contenidoArchivo;
+      }
+
+      function simularError() {
+        const salida = document.getElementById("errorSalida");
+        salida.classList.remove("d-none");
+        salida.innerText =
+          "FileNotFoundError: [Errno 2] No such file or directory";
+      }
+
+      function simularTry() {
+        const salida = document.getElementById("salidaTry");
+        salida.classList.remove("d-none");
+        salida.innerText =
+          "El archivo no existe (error controlado correctamente).";
+      }
+    </script>
+  </body>
+</html>
